@@ -40,7 +40,6 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    flex-wrap: wrap;
   }
   nav .logo {
     color: var(--white);
@@ -55,7 +54,6 @@
     display: flex;
     gap: 1.5rem;
     margin: 0; padding: 0;
-    flex-wrap: wrap;
   }
   nav ul li {
     position: relative;
@@ -268,23 +266,8 @@
     transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
   }
 
-  /* تحسينات الجوال */
+  /* تعديل على الجوال - قائمة الأقسام ثابتة على اليسار مع زر السهم */
   @media (max-width: 768px) {
-    nav ul {
-      flex-direction: column;
-      gap: 0.7rem;
-      width: 100%;
-    }
-    nav ul li a {
-      font-size: 1rem;
-      padding: 0.5rem 0;
-    }
-    nav {
-      padding: 0.5rem 1rem;
-    }
-    .category-card {
-      flex: 1 1 100%;
-    }
     .product-featured {
       flex-direction: column;
       align-items: center;
@@ -298,8 +281,6 @@
       max-width: 100%;
       flex: none;
     }
-
-    /* بداية إضافة القائمة الجانبية */
     section.categories {
       position: fixed;
       top: 70px; /* تحت الناف بار */
@@ -311,17 +292,17 @@
       border-radius: 0 8px 8px 0;
       padding: 1rem;
       margin-top: 0;
-      transform: translateX(-220px);
+      transform: translateX(-220px); /* مخفية افتراضياً */
       transition: transform 0.3s ease;
       overflow-y: auto;
       z-index: 1500;
-      opacity: 1 !important; /* نثبت ظهورها */
+      opacity: 1 !important; /* تبقى ظاهرة من ناحية الـ opacity */
     }
     section.categories.visible {
-      transform: translateX(0);
+      transform: translateX(0); /* تظهر عند التفعيل */
     }
 
-    /* زر السهم */
+    /* زر السهم على يسار القائمة */
     #sidebarToggle {
       position: fixed;
       top: 80px;
@@ -344,7 +325,6 @@
       background-color: var(--brown-light);
     }
   }
-
   @media (max-width: 480px) {
     body {
       font-size: 14px;
@@ -383,7 +363,7 @@
   </ul>
 </nav>
 
-<!-- زر السهم لفتح/إغلاق القائمة -->
+<!-- زر السهم لتبديل ظهور قائمة الأقسام -->
 <div id="sidebarToggle" aria-label="تبديل عرض الأقسام" role="button" tabindex="0" title="عرض/إخفاء الأقسام">
   &#x25B6;
 </div>
@@ -548,7 +528,7 @@
 
   sidebarToggle.addEventListener('click', toggleSidebar);
 
-  // إمكانية استخدام لوحة المفاتيح على زر السهم (للولوج بالـ keyboard)
+  // دعم استخدام لوحة المفاتيح (Enter و Space) لزر السهم
   sidebarToggle.addEventListener('keydown', (e) => {
     if(e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
